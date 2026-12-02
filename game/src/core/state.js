@@ -1,0 +1,2 @@
+import {createPlayer} from '../entities/player.js';
+export function createState(mode='title'){return {mode,paused:false,time:0,axis:0,level:1,delivered:0,lives:3,coins:0,coinScore:0,stars:0,combo:1,bestCombo:1,chain:0,score:0,gravity:1,flipCooldown:0,flips:0,flipInProgress:false,cleanFlip:false,levelHits:0,levelCoins:0,levelTotal:0,banner:3,notice:'',noticeTime:0,invincible:0,shake:0,particles:[],player:createPlayer(),camera:0,world:null,grades:[],practice:{text:'SPASI saat mendekati gerbang',color:'#a9edc9',count:0},lastFlipX:-9999};}

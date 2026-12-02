@@ -1,48 +1,5 @@
-// Title scene: input handling. Enter or click starts the night;
-// L opens the practice room; M toggles sound.
-import { startWave } from '../systems/waves.js';
-import { resetStalls } from '../world/stalls.js';
-import { PLAYER_MAX_HP } from '../config.js';
-
-export function resetRun(state) {
-  state.score = 0; state.kills = 0; state.coins = 0;
-  state.combo = 1; state.comboTimer = 0; state.comboKills = 0;
-  state.maxCombo = 1; state.shotsFired = 0; state.shotsHit = 0;
-  state.coinsCollected = 0;
-  state.enemies = []; state.bullets = []; state.coins = [];
-  state.crates = []; state.particles = []; state.floats = [];
-  state.stars = state.stars.map(() => 0);
-  state.wave = 0; state.waveState = 'idle'; state.spawnQueue = [];
-  state.practice = false;
-  state.player.x = 640; state.player.y = 420;
-  state.player.hp = PLAYER_MAX_HP; state.player.weapon = 'ketapel';
-  state.player.invuln = 0; state.player.flash = 0;
-  state.timeScale = 0; state.timeScaleSmooth = 0;
-  resetStalls(state);
-}
-
-export function handleTitleInput(state, input, audio) {
-  if (input.consume('Enter') || input.consume('NumpadEnter') || input.consumeClick()) {
-    audio.unlock(); audio.startMusic();
-    resetRun(state);
-    state.phase = 'playing';
-    startWave(state, 1);
-    return true;
-  }
-  if (input.consume('KeyL')) {
-    audio.unlock(); audio.startMusic();
-    resetRun(state);
-    state.practice = true;
-    state.phase = 'practice';
-    state.wave = 0;
-    state.banner = 'LATIHAN — pencuri datang tanpa henti. R untuk keluar.';
-    state.bannerTimer = 3;
-    // Practice spawns its own endless queue.
-    state.waveState = 'spawning';
-    state.spawnQueue = ['copet', 'copet', 'anjing', 'begal', 'tuyul', 'copet', 'anjing', 'gerobak'];
-    state.spawnTimer = 0.8;
-    return true;
-  }
-  if (input.consume('KeyM')) audio.toggleMute();
-  return false;
-}
+import {box,text,line,circle} from '../render/draw.js';
+import {courier} from '../render/courier.js';
+import {guide} from '../render/guide.js';
+import {TIPS} from '../data/tips.js';
+export function title(c,s){c.fillStyle='#0a2633';c.fillRect(0,0,1280,720);text(c,'NUSANTARA ARCADE  /  VOL. 01',54,42,12,'#9fbfba',800);text(c,'JAKARTA, 05:10 WIB  •  HUJAN SEGERA TIBA',1225,42,12,'#9fbfba',700,'right');line(c,54,62,1226,62,'#34515b',1);box(c,54,91,184,27,5,'#a9edc9');text(c,'KURIR ATAP KOTA',146,110,11,'#143947',900,'center');text(c,'OJOL',49,211,104,'#fff0ce',900);text(c,'LANGIT',49,306,104,'#ff8657',900);text(c,'30 paket, 12 rintangan, 3 nyawa, 1 tombol balik',58,339,17,'#f5e5c5',700);text(c,'Gravitasi terbalik tiap kau tekan.',58,365,17,'#a8c4bd',500);box(c,57,386,284,39,7,'#ff8657');text(c,'ENTER / KLIK  —  MULAI ANTAR',199,412,13,'#102e3b',900,'center');box(c,353,386,186,39,7,'#193f4b','#476570');text(c,'L  —  RUANG LATIHAN',446,412,12,'#c9e8d2',800,'center');c.save();c.beginPath();c.roundRect(660,87,566,337,16);c.clip();const g=c.createLinearGradient(0,87,0,424);g.addColorStop(0,'#44768b');g.addColorStop(.52,'#edca9b');g.addColorStop(1,'#9cae91');c.fillStyle=g;c.fillRect(660,87,566,337);circle(c,1078,235,73,'#ffe7ac');for(let i=0;i<12;i++){const x=660+i*52,h=45+(i*37)%105;box(c,x,423-h,42,h,1,i%2?'#4b7278':'#7a9490');for(let a=0;a<3;a++)c.fillStyle='#e5d2a6',c.fillRect(x+10+a*9,434-h,4,8);}box(c,660,119,566,17,0,'#133945');box(c,660,359,566,23,0,'#133945');line(c,660,358,1226,358,'#ffe3a0',4);line(c,660,137,1226,137,'#b6e5ea',3);courier(c,810,329,1,s.time,1.65);c.globalAlpha=.55;courier(c,1095,169,-1,s.time,1.2);c.globalAlpha=1;line(c,940,320,940,185,'#fff2d2',3);text(c,'↑',940,220,42,'#fff2d2',800,'center');text(c,'↓',940,310,42,'#fff2d2',800,'center');box(c,891,240,100,29,6,'#102e3b');text(c,'SPASI',941,260,13,'#fff0ce',900,'center');text(c,'LANTAI ↔ LANGIT',689,111,12,'#fff0ce',800);text(c,'SATU TOMBOL. DUA JALUR.',943,408,13,'#10333f',900,'center');c.restore();guide(c,s.time);line(c,54,654,1226,654,'#34515b',1);text(c,'TIPS / '+TIPS[Math.floor(s.time/6)%TIPS.length],54,682,12,'#b4d1c8',600);text(c,'← → / A D  GERAK   ·   SPASI  BALIK   ·   M  SUARA',1226,682,11,'#82a7ac',700,'right');}

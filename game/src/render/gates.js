@@ -1,0 +1,3 @@
+import {gateOpening} from '../entities/gate.js';
+import {box,text,line} from './draw.js';
+export function drawGates(c,s){for(const g of s.world.gates){const x=g.x-s.camera;if(x< -70||x>1350)continue;const opening=gateOpening(g,s.time);for(const [top,bottom] of [[152,opening.top],[opening.bottom,568]]){if(bottom<=top)continue;box(c,x-20,top,40,bottom-top,3,'#224956','#ffb36b');c.save();c.beginPath();c.rect(x-20,top,40,bottom-top);c.clip();for(let y=top-40;y<bottom;y+=32)line(c,x-20,y,x+20,y+40,'#ffb36b',9);c.restore();}text(c,g.side===1?'▲ LANTAI':'▼ LANGIT',x,g.side===1?609:117,12,'#b3e9d0',900,'center');c.setLineDash([8,8]);line(c,x-180,162,x-180,558,'#b3e9d066',2);c.setLineDash([]);}}

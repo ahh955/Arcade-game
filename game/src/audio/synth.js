@@ -1,0 +1,4 @@
+let ctx,muted=false;
+export function toggleMute(){muted=!muted;return muted;}
+export function isMuted(){return muted;}
+export function sound(kind){if(muted)return;try{ctx??=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();const notes={flip:[340,90,.16,'sine'],coin:[900,1500,.12,'sine'],hit:[100,35,.23,'triangle'],deliver:[520,1040,.4,'sine']};const [a,b,d,type]=notes[kind],osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(a,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(b,ctx.currentTime+d);gain.gain.setValueAtTime(.09,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+d);}catch{/* Audio is optional on browsers without WebAudio. */}}

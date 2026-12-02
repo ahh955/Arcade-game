@@ -1,0 +1,2 @@
+import {box,text} from './draw.js';
+export function gravityGauge(c,s){const cool=s.gravity===-1;box(c,34,634,233,61,12,cool?'#143e58':'#f4cf91');text(c,'GRAVITASI',52,655,10,cool?'#a8d5e9':'#705534',800);text(c,cool?'▼ LANGIT':'▲ LANTAI',52,682,23,cool?'#c6efff':'#173a44',900);box(c,227,650,21,30,4,cool?'#2a637e':'#d5a766');c.fillStyle=cool?'#c6efff':'#173a44';c.fillRect(231,654+(1-s.flipCooldown/.25)*20,13,4);}

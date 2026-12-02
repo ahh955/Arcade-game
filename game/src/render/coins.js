@@ -1,0 +1,2 @@
+import {circle,text} from './draw.js';
+export function drawCoins(c,s){for(const coin of s.world.coins){const x=coin.x-s.camera;if(coin.taken||x< -30||x>1310)continue;const y=coin.y+Math.sin(s.time*3+coin.x)*3;circle(c,x,y,18,coin.risky?'#ffdc8050':'#ffdc8028');circle(c,x,y,12,'#ffc65c');c.strokeStyle='#fff0ba';c.lineWidth=2;c.stroke();text(c,coin.risky?'3':'Rp',x,y+4,coin.risky?12:9,'#674326',900,'center');}}

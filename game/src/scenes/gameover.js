@@ -1,18 +1,2 @@
-// Game-over / win scene: R restarts the night at once (instant
-// restart — a judge criterion), Enter goes back to the title.
-import { resetRun } from './title.js';
-import { startWave } from '../systems/waves.js';
-
-export function handleEndInput(state, input, audio) {
-  if (input.consume('KeyR')) {
-    resetRun(state);
-    state.phase = 'playing';
-    startWave(state, 1);
-    return true;
-  }
-  if (input.consume('Enter') || input.consume('NumpadEnter')) {
-    state.phase = 'title';
-    return true;
-  }
-  return false;
-}
+import {box,text,line} from '../render/draw.js';
+export function gameover(c,s){c.fillStyle='#071e2bdc';c.fillRect(0,0,1280,720);text(c,'OJOL LANGIT  /  SELESAI SHIFT',113,119,13,'#a5c9bf',800);text(c,s.mode==='victory'?'TUNTAS.':'YAH, KEHUJAN.',108,206,62,'#fff0ce',900);text(c,s.notice||'Istirahat sebentar. Langit masih menunggu.',113,247,18,'#aac9c1');text(c,'SKOR AKHIR',114,328,15,'#ffad7e',900);text(c,String(s.score).padStart(5,'0'),106,422,94,'#fff0ce',900);box(c,112,474,390,55,9,'#ff8657');text(c,'R / ENTER / KLIK  —  ANTAR LAGI',307,509,16,'#102e3b',900,'center');text(c,'L  LATIHAN TIMING    ·    M  SUARA',113,564,13,'#a5c9bf',700);text(c,'Satu balik yang tepat bisa mengubah segalanya.',113,630,16,'#a5c9bf');const x=786,y=106,w=368;box(c,x,y,w,513,0,'#fff0d0');for(let i=0;i<23;i++){c.fillStyle='#fff0d0';c.beginPath();c.moveTo(x+i*16,y+512);c.lineTo(x+i*16+8,y+525);c.lineTo(x+i*16+16,y+512);c.fill();}text(c,'BUKTI PENGANTARAN',x+w/2,y+40,18,'#173846',900,'center');text(c,'OJOL LANGIT • JAKARTA',x+w/2,y+66,12,'#5a736d',700,'center');line(c,x+28,y+89,x+w-28,y+89,'#a8ab90',1);const rows=[['PAKET TERKIRIM',`${s.delivered} / 30`],['BINTANG',`${s.stars} ★`],['KOIN (Rp)',String(s.coins)],['COMBO TERTINGGI',`x${s.bestCombo}`]];rows.forEach(([a,b],i)=>{text(c,a,x+29,y+130+i*49,13,'#566d63',700);text(c,b,x+w-28,y+131+i*49,23,'#173846',900,'right');});line(c,x+28,y+310,x+w-28,y+310,'#a8ab90',1);text(c,'PAKET ×100 + BINTANG ×25',x+w/2,y+339,12,'#566d63',700,'center');text(c,`+ KOIN × COMBO AKHIR (x${s.combo})`,x+w/2,y+361,11,'#566d63',700,'center');text(c,'TOTAL',x+29,y+410,15,'#173846',900);text(c,String(s.score),x+w-28,y+414,32,'#173846',900,'right');for(let i=0;i<65;i++){c.fillStyle='#173846';c.fillRect(x+31+i*4.7,y+446,(i%3)+1,26);}text(c,'TERIMA KASIH, PEJUANG PAKET.',x+w/2,y+495,10,'#566d63',800,'center');}

@@ -1,0 +1,1 @@
+export const TIPS=['Balik lebih awal. Beri tubuhmu waktu menyeberang.','Koin dekat rintangan bernilai lebih tinggi. Berani ambil?','Celah di bawah? Cari jembatan di atas.','Balik bersih + nyaris kena = COMBO sampai x8.','Tiga bintang: tanpa benturan, ambil semua koin.','Tekan L untuk berlatih tanpa kehilangan nyawa.'];

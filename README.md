@@ -4,9 +4,9 @@
 [![rank](https://make.fun/badge/best-arcade-game-20261201-2000/ahh955/Arcade-game/rank.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
 [![reward](https://make.fun/badge/best-arcade-game-20261201-2000/ahh955/Arcade-game/reward.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
 
-**PASAR MALAM: 24 ronde, 12 pencuri, 5 senjata, 1 jam berhenti — waktu hanya jalan saat kau bergerak**
+**OJOL LANGIT: 30 paket, 12 rintangan, 3 nyawa, 1 tombol balik — gravitasi terbalik tiap kau tekan**
 
-Kau satpam pasar malam di Cianjur. 12 jenis pencuri menyerbu 5 kiosmu selama 24 ronde sampai fajar. Satu aturan: **waktu hanya jalan saat kau bergerak** — berhenti, dan dunia membeku: pencuri, peluru, semuanya. Bergeraklah untuk menjalankan waktu, bunuh pencuri sambil bergerak untuk menaikkan combo sampai x8, kumpulkan koin, rebut 5 senjata, dan jaga semua kios sampai matahari terbit.
+Antar 30 paket melintasi atap Jakarta sebelum hujan pagi, dari Menteng hingga langit Kemayoran. Tekan Spasi atau klik untuk membalik gravitasi: melaju di lantai, menempel di bawah jembatan, menghindari 12 rintangan, dan memburu koin serta combo x8. Gunakan ←/→ untuk mengatur laju, kumpulkan tiga bintang tiap rute, atau tekan L untuk berlatih timing tanpa kehilangan nyawa.
 
 ## Run it
 
@@ -16,7 +16,7 @@ node serve.ts
 
 Lalu buka http://localhost:8080 — atau buka langsung `game/index.html` di Chrome desktop. Tanpa jaringan, tanpa build.
 
-**Kontrol:** WASD / panah bergerak · mouse membidik · klik / Spasi menembak · P jeda · R ulang · M suara · L latihan (ruang latihan + buku pencuri).
+**Kontrol:** ←/→ bergerak · Spasi / klik balik gravitasi · P jeda · R ulang · M suara · L latihan.
 
 ---
 

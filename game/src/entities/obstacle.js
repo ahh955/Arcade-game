@@ -1,0 +1,3 @@
+import {FLOOR,CEILING} from '../core/constants.js';
+export function createObstacle(type,x,rng){const side=type.side|| (rng()>.5?1:-1);return {...type,x,side,y:side===1?FLOOR-type.h/2:CEILING+type.h/2,phase:rng()*Math.PI*2,passed:false};}
+export function obstacleY(o,time){let offset=0;switch(o.kind){case 'drone':offset=(1+Math.sin(time*2.4+o.phase))*45;break;case 'bird':offset=60+(1+Math.sin(time*1.7+o.phase))*65;break;case 'cable':offset=(1+Math.sin(time*3+o.phase))*12;break;case 'storm':offset=75+(1+Math.sin(time*4+o.phase))*18;break;case 'heli':offset=25+(1+Math.sin(time*1.25+o.phase))*58;break;case 'cart':offset=Math.abs(Math.sin(time*1.3+o.phase))*96;break;}return o.y-offset*o.side;}

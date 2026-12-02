@@ -1,0 +1,1 @@
+export function segments(length,gaps,side){let start=-1000;const result=[];for(const g of gaps.filter(g=>g.side===side).sort((a,b)=>a.x-b.x)){result.push({x:start,w:g.x-start});start=g.x+g.w;}result.push({x:start,w:length+1800-start});return result;}
